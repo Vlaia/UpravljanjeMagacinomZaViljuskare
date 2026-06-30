@@ -1,0 +1,31 @@
+name: CI
+
+# Napredni zahtev: CI/CD pipeline - automatski build i pokretanje testova.
+# Napomena: WMS.UI (WPF) je windows-only projekat, zato runner mora biti windows-latest.
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repozitorijuma
+        uses: actions/checkout@v4
+
+      - name: Podesi .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore NuGet paketa
+        run: dotnet restore ForkliftPartsWMS.sln
+
+      - name: Build (Release)
+        run: dotnet build ForkliftPartsWMS.sln --configuration Release --no-restore
+
+      - name: Pokretanje jediničnih testova
+        run: dotnet test ForkliftPartsWMS.sln --configuration Release --no-build --verbosity normal
