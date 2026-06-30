@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>WMS.UI</RootNamespace>
+    <AssemblyName>ForkliftPartsWMS</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SharedKernel\SharedKernel.csproj" />
+
+    <ProjectReference Include="..\Modules\Parts\Parts.Domain\Parts.Domain.csproj" />
+    <ProjectReference Include="..\Modules\Parts\Parts.Application\Parts.Application.csproj" />
+    <ProjectReference Include="..\Modules\Parts\Parts.Infrastructure\Parts.Infrastructure.csproj" />
+
+    <ProjectReference Include="..\Modules\Inventory\Inventory.Domain\Inventory.Domain.csproj" />
+    <ProjectReference Include="..\Modules\Inventory\Inventory.Application\Inventory.Application.csproj" />
+    <ProjectReference Include="..\Modules\Inventory\Inventory.Infrastructure\Inventory.Infrastructure.csproj" />
+
+    <ProjectReference Include="..\Modules\Suppliers\Suppliers.Domain\Suppliers.Domain.csproj" />
+    <ProjectReference Include="..\Modules\Suppliers\Suppliers.Application\Suppliers.Application.csproj" />
+    <ProjectReference Include="..\Modules\Suppliers\Suppliers.Infrastructure\Suppliers.Infrastructure.csproj" />
+
+    <ProjectReference Include="..\Modules\Procurement\Procurement.Domain\Procurement.Domain.csproj" />
+    <ProjectReference Include="..\Modules\Procurement\Procurement.Application\Procurement.Application.csproj" />
+    <ProjectReference Include="..\Modules\Procurement\Procurement.Infrastructure\Procurement.Infrastructure.csproj" />
+
+    <ProjectReference Include="..\Modules\Forklifts\Forklifts.Domain\Forklifts.Domain.csproj" />
+    <ProjectReference Include="..\Modules\Forklifts\Forklifts.Application\Forklifts.Application.csproj" />
+    <ProjectReference Include="..\Modules\Forklifts\Forklifts.Infrastructure\Forklifts.Infrastructure.csproj" />
+
+    <ProjectReference Include="..\Infrastructure\WMS.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
