@@ -1,0 +1,34 @@
+<UserControl x:Class="WMS.UI.Views.InventoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="320" />
+        </Grid.ColumnDefinitions>
+
+        <DataGrid Grid.Column="0" ItemsSource="{Binding StockItems}" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,12,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Deo" Binding="{Binding PartName}" Width="220" />
+                <DataGridTextColumn Header="Lokacija" Binding="{Binding Location}" Width="150" />
+                <DataGridTextColumn Header="Kolicina" Binding="{Binding Quantity}" Width="100" />
+                <DataGridTextColumn Header="Min. zaliha" Binding="{Binding MinimumStockLevel}" Width="100" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Column="1">
+            <TextBlock Text="Promet zalihe" FontWeight="Bold" FontSize="16" Margin="0,0,0,8" />
+            <TextBlock Text="Deo" />
+            <ComboBox ItemsSource="{Binding AvailableParts}" SelectedItem="{Binding SelectedPart}" DisplayMemberPath="Name" Margin="0,0,0,8" />
+            <TextBlock Text="Lokacija" />
+            <TextBox Text="{Binding Location, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+            <TextBlock Text="Kolicina" />
+            <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
+            <Button Content="Primi robu (+)" Command="{Binding ReceiveCommand}" Padding="8,4" Margin="0,0,0,6" />
+            <Button Content="Izdaj deo (-)" Command="{Binding IssueCommand}" Padding="8,4" />
+            <Button Content="Osvezi" Command="{Binding RefreshCommand}" Padding="8,4" Margin="0,8,0,0" />
+            <TextBlock TextWrapping="Wrap" Margin="0,16,0,0" Foreground="Gray" FontStyle="Italic"
+                       Text="Napomena: ako izdavanje obori zalihu ispod minimuma, Inventory modul emituje dogadjaj, a Procurement modul automatski kreira predlog narudzbenice (tab Nabavka)." />
+        </StackPanel>
+    </Grid>
+</UserControl>

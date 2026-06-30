@@ -1,0 +1,60 @@
+<UserControl x:Class="WMS.UI.Views.ForkliftsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="320" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="0,0,12,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="8" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <DataGrid Grid.Row="0" ItemsSource="{Binding Forklifts}" AutoGenerateColumns="False" IsReadOnly="True"
+                      SelectedItem="{Binding SelectedForklift}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="150" />
+                    <DataGridTextColumn Header="Serijski broj" Binding="{Binding SerialNumber}" Width="150" />
+                    <DataGridTextColumn Header="Datum nabavke" Binding="{Binding PurchaseDate}" Width="120" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <StackPanel Grid.Row="2">
+                <TextBlock Text="Servisna istorija izabranog viljuskara" FontWeight="Bold" Margin="0,0,0,6" />
+                <DataGrid ItemsSource="{Binding SelectedForkliftServiceHistory}" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Deo" Binding="{Binding PartName}" Width="180" />
+                        <DataGridTextColumn Header="Kolicina" Binding="{Binding QuantityUsed}" Width="80" />
+                        <DataGridTextColumn Header="Opis" Binding="{Binding Description}" Width="*" />
+                        <DataGridTextColumn Header="Datum" Binding="{Binding OccurredOnUtc}" Width="140" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Column="1">
+            <TextBlock Text="Novi viljuskar" FontWeight="Bold" FontSize="16" Margin="0,0,0,8" />
+            <TextBlock Text="Model" />
+            <TextBox Text="{Binding Model, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+            <TextBlock Text="Serijski broj" />
+            <TextBox Text="{Binding SerialNumber, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
+            <Button Content="Registruj viljuskar" Command="{Binding RegisterCommand}" Padding="8,4" />
+
+            <Separator Margin="0,16,0,16" />
+
+            <TextBlock Text="Evidentiraj servis/zamenu dela" FontWeight="Bold" Margin="0,0,0,8" />
+            <TextBlock Text="Deo" />
+            <ComboBox ItemsSource="{Binding AvailableParts}" SelectedItem="{Binding SelectedPart}" DisplayMemberPath="Name" Margin="0,0,0,8" />
+            <TextBlock Text="Iskoriscena kolicina" />
+            <TextBox Text="{Binding QuantityUsed, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+            <TextBlock Text="Opis" />
+            <TextBox Text="{Binding ServiceDescription, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
+            <Button Content="Sacuvaj servisni zapis" Command="{Binding LogServiceCommand}" Padding="8,4" />
+            <Button Content="Osvezi" Command="{Binding RefreshCommand}" Padding="8,4" Margin="0,8,0,0" />
+        </StackPanel>
+    </Grid>
+</UserControl>
