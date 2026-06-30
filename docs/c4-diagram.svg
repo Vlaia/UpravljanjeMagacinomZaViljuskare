@@ -1,0 +1,99 @@
+<svg viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="760" fill="#ffffff"/>
+
+  <!-- LEVEL 1: CONTEXT -->
+  <text x="500" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">C4 Nivo 1 - System Context</text>
+
+  <circle cx="120" cy="110" r="34" fill="#1d4ed8"/>
+  <text x="120" y="106" text-anchor="middle" font-size="11" fill="white">Skladisni</text>
+  <text x="120" y="120" text-anchor="middle" font-size="11" fill="white">radnik</text>
+
+  <rect x="280" y="75" width="260" height="70" rx="8" fill="#0ea5e9"/>
+  <text x="410" y="105" text-anchor="middle" font-size="14" fill="white" font-weight="bold">ForkliftPartsWMS</text>
+  <text x="410" y="124" text-anchor="middle" font-size="11" fill="white">Desktop (WPF) sistem za upravljanje</text>
+  <text x="410" y="138" text-anchor="middle" font-size="11" fill="white">skladistem delova za viljuskare</text>
+
+  <circle cx="700" cy="110" r="34" fill="#6b7280"/>
+  <text x="700" y="106" text-anchor="middle" font-size="11" fill="white">Menadzer</text>
+  <text x="700" y="120" text-anchor="middle" font-size="11" fill="white">nabavke</text>
+
+  <rect x="820" y="75" width="150" height="70" rx="8" fill="#9333ea"/>
+  <text x="895" y="105" text-anchor="middle" font-size="11" fill="white">Dobavljaci</text>
+  <text x="895" y="122" text-anchor="middle" font-size="11" fill="white">(eksterni,</text>
+  <text x="895" y="136" text-anchor="middle" font-size="11" fill="white">van sistema)</text>
+
+  <line x1="154" y1="110" x2="280" y2="110" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="217" y="102" text-anchor="middle" font-size="10" fill="#333">koristi</text>
+  <line x1="666" y1="110" x2="540" y2="110" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="603" y="102" text-anchor="middle" font-size="10" fill="#333">koristi</text>
+  <line x1="700" y1="144" x2="850" y2="144" stroke="#444" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+  <text x="775" y="160" text-anchor="middle" font-size="10" fill="#333">salje narudzbenice (van sistema)</text>
+
+  <!-- LEVEL 2: CONTAINER -->
+  <text x="500" y="220" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">C4 Nivo 2 - Container</text>
+
+  <rect x="60" y="250" width="880" height="480" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+  <text x="80" y="275" font-size="13" fill="#475569" font-weight="bold">Granica sistema: ForkliftPartsWMS (modularni monolit)</text>
+
+  <!-- UI container -->
+  <rect x="380" y="300" width="240" height="70" rx="8" fill="#2563eb"/>
+  <text x="500" y="328" text-anchor="middle" font-size="13" fill="white" font-weight="bold">WMS.UI</text>
+  <text x="500" y="346" text-anchor="middle" font-size="11" fill="white">WPF Desktop App (.NET 8)</text>
+  <text x="500" y="360" text-anchor="middle" font-size="10" fill="#dbeafe">Composition root, MVVM</text>
+
+  <!-- module containers -->
+  <rect x="90" y="430" width="150" height="60" rx="8" fill="#16a34a"/>
+  <text x="165" y="455" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Parts</text>
+  <text x="165" y="472" text-anchor="middle" font-size="10" fill="white">modul (Domain/App/Infra)</text>
+
+  <rect x="260" y="430" width="150" height="60" rx="8" fill="#16a34a"/>
+  <text x="335" y="455" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Inventory</text>
+  <text x="335" y="472" text-anchor="middle" font-size="10" fill="white">modul (Domain/App/Infra)</text>
+
+  <rect x="430" y="430" width="150" height="60" rx="8" fill="#16a34a"/>
+  <text x="505" y="455" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Suppliers</text>
+  <text x="505" y="472" text-anchor="middle" font-size="10" fill="white">modul (Domain/App/Infra)</text>
+
+  <rect x="600" y="430" width="150" height="60" rx="8" fill="#16a34a"/>
+  <text x="675" y="455" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Procurement</text>
+  <text x="675" y="472" text-anchor="middle" font-size="10" fill="white">modul (Domain/App/Infra)</text>
+
+  <rect x="770" y="430" width="140" height="60" rx="8" fill="#16a34a"/>
+  <text x="840" y="455" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Forklifts</text>
+  <text x="840" y="472" text-anchor="middle" font-size="10" fill="white">modul (Domain/App/Infra)</text>
+
+  <!-- shared kernel + infra -->
+  <rect x="260" y="540" width="150" height="50" rx="8" fill="#6b7280"/>
+  <text x="335" y="570" text-anchor="middle" font-size="12" fill="white">SharedKernel</text>
+
+  <rect x="430" y="540" width="240" height="50" rx="8" fill="#9333ea"/>
+  <text x="550" y="570" text-anchor="middle" font-size="12" fill="white">WMS.Infrastructure (EF Core)</text>
+
+  <!-- db -->
+  <ellipse cx="550" cy="660" rx="90" ry="28" fill="#475569"/>
+  <text x="550" y="665" text-anchor="middle" font-size="12" fill="white">SQLite baza</text>
+  <text x="550" y="700" text-anchor="middle" font-size="10" fill="#475569">forklift_wms.db</text>
+
+  <!-- connections -->
+  <line x1="460" y1="370" x2="200" y2="430" stroke="#444" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="480" y1="370" x2="330" y2="430" stroke="#444" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="500" y1="370" x2="500" y2="430" stroke="#444" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="520" y1="370" x2="660" y2="430" stroke="#444" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="540" y1="370" x2="820" y2="430" stroke="#444" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <line x1="335" y1="490" x2="335" y2="540" stroke="#999" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="505" y1="490" x2="500" y2="540" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+  <line x1="675" y1="490" x2="600" y2="540" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+
+  <line x1="550" y1="590" x2="550" y2="635" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="600" y="615" font-size="10" fill="#333">EF Core / SQLite provider</text>
+
+  <!-- event arrow between Inventory and Procurement -->
+  <path d="M 380 440 C 480 390 560 390 640 440" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="510" y="395" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="bold">StockLevelLowEvent (in-memory event publisher)</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="500" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">ForkliftPartsWMS - Dijagram modula i zavisnosti</text>
+
+  <!-- WMS.UI -->
+  <rect x="400" y="60" width="200" height="50" rx="6" fill="#2563eb"/>
+  <text x="500" y="90" text-anchor="middle" font-size="14" fill="white">WMS.UI (WPF, Composition Root)</text>
+
+  <!-- Parts -->
+  <rect x="60" y="170" width="160" height="50" rx="6" fill="#16a34a"/>
+  <text x="140" y="200" text-anchor="middle" font-size="13" fill="white">Parts</text>
+
+  <!-- Inventory -->
+  <rect x="260" y="170" width="160" height="50" rx="6" fill="#16a34a"/>
+  <text x="340" y="200" text-anchor="middle" font-size="13" fill="white">Inventory</text>
+
+  <!-- Suppliers -->
+  <rect x="460" y="170" width="160" height="50" rx="6" fill="#16a34a"/>
+  <text x="540" y="200" text-anchor="middle" font-size="13" fill="white">Suppliers</text>
+
+  <!-- Procurement -->
+  <rect x="660" y="170" width="160" height="50" rx="6" fill="#16a34a"/>
+  <text x="740" y="200" text-anchor="middle" font-size="13" fill="white">Procurement</text>
+
+  <!-- Forklifts -->
+  <rect x="860" y="170" width="120" height="50" rx="6" fill="#16a34a"/>
+  <text x="920" y="200" text-anchor="middle" font-size="13" fill="white">Forklifts</text>
+
+  <!-- SharedKernel -->
+  <rect x="400" y="280" width="200" height="50" rx="6" fill="#6b7280"/>
+  <text x="500" y="310" text-anchor="middle" font-size="14" fill="white">SharedKernel</text>
+
+  <!-- WMS.Infrastructure -->
+  <rect x="400" y="380" width="200" height="50" rx="6" fill="#9333ea"/>
+  <text x="500" y="410" text-anchor="middle" font-size="14" fill="white">WMS.Infrastructure (EF/SQLite)</text>
+
+  <!-- UI -> modules -->
+  <line x1="480" y1="110" x2="160" y2="170" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="110" x2="350" y2="170" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="510" y1="110" x2="540" y2="170" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="520" y1="110" x2="730" y2="170" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="530" y1="110" x2="900" y2="170" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- modules -> SharedKernel -->
+  <line x1="140" y1="220" x2="460" y2="280" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="340" y1="220" x2="470" y2="280" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="540" y1="220" x2="520" y2="280" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="740" y1="220" x2="550" y2="280" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="920" y1="220" x2="580" y2="280" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- modules -> Infrastructure (adapter implementacije) -->
+  <line x1="140" y1="220" x2="430" y2="380" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="340" y1="220" x2="460" y2="380" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="540" y1="220" x2="540" y2="380" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="740" y1="220" x2="570" y2="380" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="920" y1="220" x2="600" y2="380" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- Event: Inventory -> Procurement -->
+  <path d="M 420 195 C 550 130 600 130 700 185" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="560" y="135" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="bold">StockLevelLowEvent</text>
+
+  <!-- Legend -->
+  <rect x="40" y="460" width="920" height="140" rx="8" fill="#f3f4f6" stroke="#d1d5db"/>
+  <text x="60" y="485" font-size="13" font-weight="bold" fill="#111">Legenda</text>
+  <line x1="60" y1="505" x2="100" y2="505" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="110" y="510" font-size="12" fill="#333">Zavisnost (poziv kroz Application interfejs / DI)</text>
+  <line x1="60" y1="528" x2="100" y2="528" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="110" y="533" font-size="12" fill="#333">Implementacija porta (Infrastructure adapter, npr. EF repozitorijum)</text>
+  <line x1="60" y1="551" x2="100" y2="551" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="110" y="556" font-size="12" fill="#333">Event mehanizam: Inventory emituje StockLevelLowEvent, Procurement reaguje (bez direktne zavisnosti)</text>
+  <text x="60" y="580" font-size="12" fill="#555">Svi moduli (Parts, Inventory, Suppliers, Procurement, Forklifts) zavise samo od SharedKernel-a i sopstvenih portova - nema ciklicnih zavisnosti medju modulima.</text>
+</svg>
