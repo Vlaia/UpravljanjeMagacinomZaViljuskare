@@ -1,0 +1,18 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+
+## Baza podataka
+*.db
+*.db-shm
+*.db-wal
+
+## Visual Studio
+.vs/
+*.vssettings
+
+## Rider / VS Code
+.idea/
+.vscode/
